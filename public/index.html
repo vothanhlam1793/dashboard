@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giám sát mục tiêu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Giám sát mục tiêu</h1>
+    <span class="muted" id="updated">Đang tải…</span>
+  </header>
+  <main>
+    <div class="gauges" id="summary" aria-label="Tóm tắt"></div>
+    <div id="alerts"></div>
+    <div id="board"></div>
+  </main>
+
+  <dialog id="detail" aria-label="Chi tiết mục tiêu">
+    <div class="detail-bar">
+      <span class="muted">Chi tiết</span>
+      <button type="button" class="close" data-close aria-label="Đóng">✕</button>
+    </div>
+    <div id="detail-body"></div>
+    <div class="legend">
+      <span><i class="cell good"></i>Đạt, hiệu quả</span>
+      <span><i class="cell weak"></i>Đạt tối thiểu</span>
+      <span><i class="cell partial"></i>Có làm, chưa đủ</span>
+      <span><i class="cell miss"></i>Lỡ</span>
+      <span><i class="cell paused"></i>Tạm dừng</span>
+      <span><i class="cell open"></i>Nhịp hiện tại</span>
+    </div>
+  </dialog>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

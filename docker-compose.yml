@@ -1,0 +1,19 @@
+# Chạy trên leco. Mã nguồn được gắn thẳng vào container (tiện phát triển):
+# sửa goals/*.yaml thì có hiệu lực ngay; sửa code thì chạy lại: docker compose restart
+services:
+  giam-sat:
+    image: node:22-alpine
+    container_name: giam-sat-muc-tieu
+    working_dir: /app
+    volumes:
+      - ./:/app
+    env_file: .env            # DASH_USER, DASH_PASS (không đưa vào git)
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4400
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "10.7.0.21:4400:4400" # chỉ mở trên IP WireGuard để SVR12 proxy vào
+    command: sh -c "npm ci --omit=dev --no-audit --no-fund && node --no-warnings src/server.js"
+    network_mode: bridge      # leco đã hết dải mạng cho network riêng của compose
+    restart: unless-stopped

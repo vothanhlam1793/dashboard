@@ -1,0 +1,31 @@
+# MẪU MỤC TIÊU — sao chép thành goals/<id>.yaml rồi sửa (file bắt đầu bằng "_" bị bỏ qua).
+# Tên file phải trùng id. id: chữ thường không dấu, số, gạch ngang.
+
+id: ten-muc-tieu
+name: Tên hiển thị trên ô
+role: Bản thân · Sức khoẻ          # nhóm trên dashboard
+owner: Tôi                         # người chủ trì
+# assignee: Nguyễn Văn A           # người thực hiện
+# guide: https://...               # link hướng dẫn (nên có)
+# workplace: https://...           # link nơi làm việc thật
+start: 2026-12-01                  # bắt đầu tính nhịp từ ngày này
+
+actions:                           # một hoặc nhiều hành động duy trì
+  - id: hanh-dong
+    name: Tên hành động
+    period: day                    # day | week | month
+    aggregate: count               # count (đếm số lần) | sum (cộng) | max | avg
+    # field: value                 # value | score — lấy trường nào để cộng/max (bỏ qua khi count)
+    min: 1                         # đạt mức này mới tính là CÓ duy trì
+    target: 1                      # đạt mức này mới tính là HIỆU QUẢ
+    unit: lần
+
+# Bỏ khối importer = nhập tay (tự khai):  node src/cli.js log ten-muc-tieu hanh-dong [giá trị]
+# importer:
+#   type: csv                      # csv | folder | (importer bạn tự viết trong importers/)
+#   every: 1h
+#   params:
+#     file: duong/dan/file.csv
+#     action: hanh-dong
+#     date_column: date
+#     value_column: so_luong
