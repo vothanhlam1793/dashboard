@@ -36,7 +36,7 @@ export function evaluateSignal(goal, runs, now) {
   if (now - lastOk.finished_ms > staleAfter) {
     return { state: 'lost', error: last.ok ? null : last.error, asOf: lastOk.finished_ms, dataUntil: lastOk.finished_ms, lastRun: last.finished_ms };
   }
-  if (!last.ok) return { state: 'flaky', error: last.error, asOf: now, dataUntil: lastOk.finished_ms, lastRun: last.finished_ms };
+  if (!last.ok) return { state: 'flaky', error: last.error, asOf: lastOk.finished_ms, dataUntil: lastOk.finished_ms, lastRun: last.finished_ms };
   return { state: 'ok', asOf: now, dataUntil: lastOk.finished_ms, lastRun: last.finished_ms };
 }
 
@@ -54,13 +54,13 @@ export function evaluateAction(goal, action, events, asOf) {
   if (first > cur) {
     return { ...base, maintenance: 'pending', missed: 0, effect: null, effectLevel: 'none', atRisk: false, periods: [], current: null, selfRatio: 0 };
   }
-  const curEnd = nextPeriodStart(cur, action.period);
+  const goalStart = parseLocalDate(goal.start);
   const pauses = goal.paused.map((p) => [parseLocalDate(p.from), nextPeriodStart(parseLocalDate(p.to), 'day')]);
 
   const buckets = new Map();
   let lastEventMs = null;
   for (const e of events) {
-    if (e.action !== action.id || e.at_ms < first || e.at_ms >= curEnd) continue;
+    if (e.action !== action.id || e.at_ms < goalStart || e.at_ms > asOf) continue;
     const k = periodStart(e.at_ms, action.period);
     if (!buckets.has(k)) buckets.set(k, []);
     buckets.get(k).push(e);
@@ -99,6 +99,7 @@ export function evaluateAction(goal, action, events, asOf) {
   else if (missed >= th.grey_after) maintenance = 'grey';
   else if (missed >= th.red_after) maintenance = 'red';
   else if (missed >= th.yellow_after) maintenance = 'yellow';
+  else if (!current.met && !periods.slice(0, -1).some((p) => !p.paused)) maintenance = 'pending';
   else maintenance = 'green';
 
   // HIỆU QUẢ: trung bình điểm (giá trị / target, tối đa 1) của các nhịp ĐÃ ĐÓNG có hoạt động.

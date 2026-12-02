@@ -42,6 +42,22 @@ test('ghi nhận trong nhịp hiện tại -> xanh trở lại ngay', () => {
   assert.equal(g.maintenance, 'green');
 });
 
+test('ngày đầu chưa đạt -> chờ, không tính trước sự kiện tối nay', () => {
+  const g = goal({ start: '2026-11-20' });
+  const evening = ev('2026-11-20 21:00', 2);
+  const morning = evaluateGoal(g, [evening], null, NOW);
+  assert.equal(morning.maintenance, 'pending');
+  assert.equal(morning.actions[0].current.count, 0);
+  assert.equal(evaluateGoal(g, [evening], null, evening.at_ms).maintenance, 'green');
+});
+
+test('sự kiện trước ngày bắt đầu không lấp chỉ tiêu của tuần đầu', () => {
+  const g = goal({ start: '2026-11-18', actions: [{ id: 'chay', name: 'Gym', period: 'week' }] });
+  const r = evaluateGoal(g, [ev('2026-11-17 18:00', 1)], null, NOW);
+  assert.equal(r.maintenance, 'pending');
+  assert.equal(r.actions[0].current.count, 0);
+});
+
 test('làm dưới mức tối thiểu không tính là duy trì', () => {
   const g = evaluateGoal(goal(), [...days(1, 18, 2), ev('2026-11-19 06:00', 0.5)], null, NOW);
   assert.equal(g.maintenance, 'yellow');
@@ -77,6 +93,18 @@ test('importer mất tín hiệu -> màu đóng băng tại lần lấy dữ li�
   // Dữ liệu chỉ tới 14/11 nhưng không bị phạt các ngày sau đó
   const r = evaluateGoal(g, days(1, 14, 2), { last: { ...lastOk, ok: 0 }, lastOk }, NOW);
   assert.equal(r.maintenance, 'green');
+});
+
+test('importer lỗi gần mốc đóng kỳ -> chưa tính thêm kỳ lỡ', () => {
+  const g = goal({ importer: { type: 'csv', every: '1h' } });
+  const lastOk = { ok: 1, finished_ms: parseEventTime('2026-11-19 23:30') };
+  const now = parseEventTime('2026-11-20 00:30');
+  const last = { ok: 0, error: 'nguồn chưa cập nhật', finished_ms: now };
+  const r = evaluateGoal(g, days(1, 18, 2), { last, lastOk }, now);
+  assert.equal(r.signal.state, 'flaky');
+  assert.equal(r.asOf, lastOk.finished_ms);
+  assert.equal(r.maintenance, 'green');
+  assert.equal(r.missed, 0);
 });
 
 test('cấu hình sai bị từ chối', () => {

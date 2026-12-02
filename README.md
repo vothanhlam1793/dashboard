@@ -59,6 +59,8 @@ Màu mục tiêu lấy theo hành động tệ nhất. "Sắp rớt màu" bật 
 
 ## Thêm mục tiêu
 
+Các ngưỡng `yellow_after`, `red_after`, `grey_after` là quy tắc riêng của từng mục tiêu. Ví dụ đặt vàng và đỏ cùng bằng `1` thì kỳ lỡ đầu tiên chuyển thẳng đỏ. Nhịp đầu chưa đến hạn và chưa có bằng chứng đạt có trạng thái chờ; chỉ tính sự kiện đã xảy ra tại mốc đánh giá. Khi importer báo lỗi, bộ chấm giữ mốc đánh giá ở lần đọc thành công gần nhất và hiển thị trạng thái nguồn riêng. Mốc này là giờ chạy importer thành công, chưa phải xác nhận nguồn đã cấp đủ dữ liệu tới thời điểm đó.
+
 Tạo `goals/<id>.yaml`. Tên file phải trùng `id`; file bắt đầu bằng `_` sẽ bị bỏ qua. Ví dụ đầy đủ:
 
 ```yaml
