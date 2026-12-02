@@ -13,8 +13,8 @@ const HOST = process.env.HOST ?? '127.0.0.1';
 const AUTH_USER = process.env.DASH_USER ?? '';
 const AUTH_PASS = process.env.DASH_PASS ?? '';
 const LOCAL_ONLY = ['127.0.0.1', 'localhost', '::1'].includes(HOST);
-if (!LOCAL_ONLY && (!AUTH_USER || AUTH_PASS.length < 12)) {
-  console.error('Mở ra ngoài máy thì phải đặt DASH_USER và DASH_PASS (mật khẩu ≥ 12 ký tự).');
+if (!LOCAL_ONLY && (!AUTH_USER || AUTH_PASS.length < 10)) {
+  console.error('Mở ra ngoài máy thì phải đặt DASH_USER và DASH_PASS (mật khẩu ≥ 10 ký tự).');
   process.exit(1);
 }
 const sha = (s) => crypto.createHash('sha256').update(s).digest();
@@ -28,7 +28,7 @@ function authorized(req) {
 
 const core = createCore();
 const PUBLIC = path.join(core.root, 'public');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
 function send(res, code, body, type = 'application/json; charset=utf-8') {
   res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' });
