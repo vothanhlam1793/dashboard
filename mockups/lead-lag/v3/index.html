@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản thử hiển thị Kết quả / Hành động</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Bảng điều khiển mục tiêu</h1>
+    <span class="muted">Bản thử · dữ liệu giả · <span id="clock"></span></span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button data-view="a">A · Đồng hồ</button>
+    <button data-view="b">B · Kết quả + hành động</button>
+    <button data-view="c">A+C · Đồng hồ + chẩn đoán</button>
+  </nav>
+  <div class="opts">
+    <label><input type="checkbox" id="tv"> Màn treo tường</label>
+  </div>
+</header>
+<main id="app"></main>
+<footer class="legend" id="legend"></footer>
+<script src="../vendor/echarts.min.js"></script>
+<script src="../data.js"></script>
+<script src="../score.js"></script>
+<script src="charts.js"></script>
+<script src="mockup.js"></script>
+</body>
+</html>

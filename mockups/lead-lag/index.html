@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng điều khiển mục tiêu</title>
+<link rel="stylesheet" href="vendor/tabler.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none topbar">
+    <div class="container-xl">
+      <div class="navbar-brand d-flex align-items-center gap-2">
+        <span class="logo-mark"></span>
+        <div class="lh-1">
+          <div class="brand-title">Bảng điều khiển mục tiêu</div>
+          <div class="brand-sub" id="clock"></div>
+        </div>
+      </div>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2 controls">
+        <div class="btn-group" role="group" id="tabs">
+          <button type="button" class="btn btn-sm" data-view="a">Đồng hồ</button>
+          <button type="button" class="btn btn-sm" data-view="b">Kết quả + hành động</button>
+          <button type="button" class="btn btn-sm" data-view="c">Chẩn đoán</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-icon" id="theme" title="Đổi sáng/tối">◐</button>
+        <label class="form-check form-switch m-0 ms-1">
+          <input class="form-check-input" type="checkbox" id="tv">
+          <span class="form-check-label">Treo tường</span>
+        </label>
+      </div>
+    </div>
+  </header>
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl" id="app"></div>
+    </div>
+  </div>
+</div>
+<script src="vendor/echarts.min.js"></script>
+<script src="data.js"></script>
+<script src="score.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

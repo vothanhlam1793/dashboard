@@ -1,0 +1,4 @@
+Thư viện bên thứ ba lưu cục bộ (không gọi CDN). Mã kiểm tra sha512 của gói npm đã đối chiếu khớp registry.
+- echarts.min.js        Apache ECharts 6.1.0        Apache-2.0  (ECHARTS-LICENSE)
+- tabler.min.css        @tabler/core 1.8.0          MIT         (TABLER-LICENSE-HEADER)
+- fonts/inter-*.woff2   @fontsource-variable/inter  OFL-1.1     (fonts/INTER-LICENSE)
